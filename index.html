@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CalcNova — Minimal & Vibrant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="blobs" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+    <div class="history-overlay" id="historyOverlay" role="dialog" aria-label="Calculation history">
+        <div class="history-panel">
+            <div class="history-panel-header">
+                <h2><i class="fa-regular fa-clock" aria-hidden="true"></i> History</h2>
+                <div class="history-panel-actions">
+                    <button class="clear-history-btn" id="clearHistoryBtn" aria-label="Clear all history">Clear</button>
+                    <button class="close-history-btn" id="closeHistoryBtn" aria-label="Close history">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="history">
+                <div class="history-empty">No history yet</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+
+        <!-- ---- CALCULATOR CARD ---- -->
+        <main class="calc-card" role="application" aria-label="CalcNova Smart Calculator">
+
+            <!-- Header -->
+            <header class="calc-header">
+                <div class="brand">
+                    <span class="brand-icon" aria-hidden="true">🧮</span>
+                    <div class="brand-text">
+                        <span class="brand-title">
+                            <span class="gradient">Calc</span><span class="light">Nova</span>
+                        </span>
+                        <span class="brand-sub">
+                            by <span class="highlight">Swarna Asritha</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="history-btn" id="openHistoryBtn" aria-label="Open calculation history" title="History">
+                        <i class="fa-regular fa-clock"></i>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+                        <span class="dot"></span>
+                        <span class="icon-wrap light-icon" aria-hidden="true">☀</span>
+                        <span class="icon-wrap dark-icon" aria-hidden="true">☽</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Display -->
+            <section class="display" aria-label="Calculator display">
+                <button class="copy-btn" id="copyResultBtn" aria-label="Copy result to clipboard" title="Copy result">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <div class="display-expression" id="displayExpression" aria-live="polite"></div>
+                <div class="display-result" id="displayResult" aria-live="assertive">0</div>
+            </section>
+
+            <!-- Buttons -->
+            <section class="buttons" role="group" aria-label="Calculator buttons">
+
+                <!-- Row 1 -->
+                <button class="calc-btn action" data-value="ac" aria-label="All clear">AC</button>
+                <button class="calc-btn action" data-value="delete" aria-label="Delete">DEL</button>
+                <button class="calc-btn fn" data-value="%">%</button>
+                <button class="calc-btn op" data-value="÷">÷</button>
+
+                <!-- Row 2 -->
+                <button class="calc-btn" data-value="7">7</button>
+                <button class="calc-btn" data-value="8">8</button>
+                <button class="calc-btn" data-value="9">9</button>
+                <button class="calc-btn op" data-value="×">×</button>
+
+                <!-- Row 3 -->
+                <button class="calc-btn" data-value="4">4</button>
+                <button class="calc-btn" data-value="5">5</button>
+                <button class="calc-btn" data-value="6">6</button>
+                <button class="calc-btn op" data-value="−">−</button>
+
+                <!-- Row 4 -->
+                <button class="calc-btn" data-value="1">1</button>
+                <button class="calc-btn" data-value="2">2</button>
+                <button class="calc-btn" data-value="3">3</button>
+                <button class="calc-btn op" data-value="+">+</button>
+
+                <!-- Row 5 -->
+                <button class="calc-btn zero" data-value="0">0</button>
+                <button class="calc-btn" data-value=".">.</button>
+                <button class="calc-btn equal" data-value="=">=</button>
+
+            </section>
+
+        </main>
+
+        <!-- ---- FOOTER ---- -->
+        <footer class="footer">
+            <div class="footer-name">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span class="name-glow">Swarna Asritha</span>
+                <span style="opacity:0.3; font-weight:300;">✦</span>
+                <span style="font-weight:400; font-size:0.55rem; opacity:0.4;">CalcNova</span>
+            </div>
+            <div class="footer-credit">
+                <i class="fa-regular fa-copyright"></i> 2026
+            </div>
+        </footer>
+<script src="script.js"></script>
+    </div>
+</body>
+</html>
